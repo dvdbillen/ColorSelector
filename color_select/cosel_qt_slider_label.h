@@ -38,6 +38,9 @@ public:
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
+// TODO: This once had more functionality that required it to be a parent widget containing the
+// QLineEdit. Now it should likely be derived.
+
 class slider_label_edit : public QWidget {
     Q_OBJECT;
 
@@ -134,6 +137,7 @@ inline slider_label_edit::slider_label_edit(double display_min, double display_m
     setLayout(layout);
 
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    setFocusProxy(edit);
 }
 
 

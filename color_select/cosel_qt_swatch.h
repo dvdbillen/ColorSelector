@@ -253,6 +253,7 @@ inline color_swatch::color_swatch(const xyz& color_, double corner_rounding_,
     fg = with_alpha(fg, 128);
 
     setAcceptDrops(drop_target);
+    setFocusPolicy(Qt::NoFocus);
 }
 
 inline void color_swatch::paintEvent([[maybe_unused]] QPaintEvent* event) {

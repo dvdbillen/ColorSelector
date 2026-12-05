@@ -123,7 +123,6 @@ protected:
 
     void paintEvent([[maybe_unused]] QPaintEvent* pe) override;
     void resizeEvent(QResizeEvent* event) override;
-
 private:
     double pixel_to_pos_scale = 0;
     double pos_to_pixel_scale = 0;
@@ -144,6 +143,7 @@ private:
     void mousePressEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent*) override;
     void focusOutEvent(QFocusEvent*) override;
+    void focusInEvent(QFocusEvent*) override;
     void keyPressEvent(QKeyEvent* event) override;
 
 signals:
@@ -335,8 +335,15 @@ inline void custom_slider::mouseReleaseEvent([[maybe_unused]] QMouseEvent* event
 inline void custom_slider::focusOutEvent([[maybe_unused]] QFocusEvent* event) {
     if(pressed) {
         pressed = false;
-        update();
     }
+    
+    update();
+    QWidget::focusOutEvent(event);
+}
+
+inline void custom_slider::focusInEvent([[maybe_unused]] QFocusEvent* event) {
+    update();
+    QWidget::focusInEvent(event);
 }
 
 

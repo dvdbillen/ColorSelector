@@ -441,6 +441,7 @@ inline void palette_widget::init() {
 
     setLayout(layout);
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    setFocusPolicy(Qt::NoFocus);
 }
 
 

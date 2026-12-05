@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "cosel_portable.h"
+#include <QColor>
 #include <QObject>
 #include <QSize>
 #include <QString>
@@ -34,6 +35,14 @@ inline static constexpr bool default_2d_bordered() {
     return true;
 }
 
+// Color of focused and unfocused slider knobs
+inline static constexpr QColor focused_knob() {
+    return QColor(255, 255, 255);
+}
+
+inline static constexpr QColor unfocused_knob() {
+    return QColor(180, 180, 180);
+}
 
 // Default 2d widget size. Currently it's not resizable so this is the size.
 inline static constexpr QSize default_2d_size() {

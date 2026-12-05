@@ -267,6 +267,7 @@ inline QTabWidget* select_widget::make_sliders(selector_type_t initial_type) {
 
     auto* sliders = new QTabWidget(this);
     sliders->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
+    sliders->setFocusPolicy(Qt::NoFocus);
 
     int starting_index = 0;
 
@@ -375,6 +376,7 @@ inline QPushButton* select_widget::make_screen_picker() {
     }
 
     auto* screen_picker = new QPushButton(tr("Pick from Screen..."), this);
+    screen_picker->setFocusPolicy(Qt::NoFocus);
     connect(screen_picker, &QPushButton::clicked, this, [this]() {
         const auto qt_c = pick_screen_color(this);
 
@@ -478,6 +480,7 @@ inline QTabWidget* select_widget::make_2d(twod_type_t type) {
 
     // Add to stack
     auto* stack = new QTabWidget(this);
+    stack->setFocusPolicy(Qt::NoFocus);
 
     auto info = get_twod_info(twod_type_t::grid);
     stack->addTab(widget_2d, info.name);

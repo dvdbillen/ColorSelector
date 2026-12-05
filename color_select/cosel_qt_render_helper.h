@@ -111,7 +111,7 @@ inline static void top_line_to_all_lines(QImage& image, int offset, int height, 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Render a pointer for a gradient slider. The dpr argument is the destination widget pixel ratio
 
-inline static QPixmap render_pointer(double dpr, const QRect* kr, bool pointer_top) {
+inline static QPixmap render_pointer(double dpr, const QRect* kr, bool pointer_top, QColor fill) {
     const auto kr_sizef = QSizeF(kr->size().width()*dpr, kr->size().height()*dpr);
     const auto pointer_scaled = round(kr_sizef);
     const auto pointer_size = QSize(pointer_scaled.width()*2, pointer_scaled.height()*2);
@@ -132,10 +132,16 @@ inline static QPixmap render_pointer(double dpr, const QRect* kr, bool pointer_t
 
         const qreal pen_width = 3;
         const qreal pen_hwidth = pen_width/2;
-        const qreal x_scale = pointer_size.width() - 4;
-        const qreal x_off = pen_hwidth;
-        const qreal y_scale = (pointer_top? -pointer_size.width():pointer_size.width())/2.0;
-        const qreal y_off = pointer_top? pen_hwidth - y_scale: 0;
+        
+        qreal x_scale = pointer_size.width() - pen_width;
+        qreal x_off = pen_hwidth;
+        qreal y_scale = pointer_size.width()/2.0 - pen_width;
+        qreal y_off = pen_hwidth;
+
+        if(pointer_top) {
+            y_scale = -pointer_size.width()/2.0;
+            y_off = pen_hwidth - y_scale;
+        }
 
         std::vector<QPointF> pointer_polygon;
         pointer_polygon.reserve(pointer_coords.size() + 1);
@@ -150,9 +156,11 @@ inline static QPixmap render_pointer(double dpr, const QRect* kr, bool pointer_t
 
         // Render pointer
 
-        QPen pen(QColor(0, 0, 0, 255), pen_width);
+        const auto outline = QColor(0, 0, 0, 255);
+
+        QPen pen(outline, pen_width);
         p.setPen(pen);
-        p.setBrush(QColor(255, 255, 255, 255));
+        p.setBrush(fill);
         p.setRenderHint(QPainter::Antialiasing);
         p.drawPolygon(pointer_polygon.data(), int(pointer_polygon.size()));
     }

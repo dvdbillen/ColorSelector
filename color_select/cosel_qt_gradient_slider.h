@@ -94,7 +94,8 @@ private:
     double display_min_ = 0;
     double display_max_ = 100;
     style_options_t options;
-    QPixmap pointer_pixmap;
+    QPixmap pointer_pixmap_focus;
+    QPixmap pointer_pixmap_nofocus;
     double pointer_dpr = 0;
 
 
@@ -242,8 +243,7 @@ inline gradient_slider::gradient_slider(QString slider_label, double display_min
 
     slider->setFocusPolicy(Qt::StrongFocus);
 
-    // Handle the layout
-
+    // Make the layout
     auto* layout = new QHBoxLayout();
     layout->setContentsMargins(0, 0, 0, 0);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
@@ -383,14 +383,15 @@ inline void gradient_slider::slider_painter(QPainter* p, [[maybe_unused]] const 
         return;
     }
 
-    if(pointer_pixmap.isNull() || devicePixelRatioF() != pointer_dpr) {
-        pointer_pixmap = render_pointer(devicePixelRatioF(), kr, options.pointer_top);
-        pointer_dpr = pointer_pixmap.devicePixelRatioF();
+    if(pointer_pixmap_focus.isNull() || devicePixelRatioF() != pointer_dpr) {
+        pointer_dpr = devicePixelRatioF();
+        pointer_pixmap_focus = render_pointer(pointer_dpr, kr, options.pointer_top, konst::focused_knob());
+        pointer_pixmap_nofocus = render_pointer(pointer_dpr, kr, options.pointer_top, konst::unfocused_knob());
     }
 
     const auto x = kr->x();
     const auto y = options.pointer_top? int(0): int((real_r.height() - kr->width()*.5) + .5);
-    p->drawPixmap(x, y, pointer_pixmap);
+    p->drawPixmap(x, y, slider->hasFocus()? pointer_pixmap_focus: pointer_pixmap_nofocus);
 }
 
 
