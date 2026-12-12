@@ -145,7 +145,7 @@ void cosel_demo_widget::handle_coseldialog() {
     select_options.use_screen_picker = true;
 
     // Enable the 2D grid widget
-    select_options.show_2d_grid = false;
+    select_options.show_2d_grid = true;
 
     // Enable the 2D ring widget
     select_options.show_2d_ring = true;
@@ -168,8 +168,6 @@ void cosel_demo_widget::handle_coseldialog() {
     select_options.two_d_bordered = cosel::konst::default_2d_bordered();
 
     // Make a dialog and use our widget as the contents.
-
-    select_options = cosel::select_widget::options_t::minimal_hsv_sliders(slider_style);
 
     // Note that construction specifies the initial selector types and twod type. If the specified
     // cosel::select_widget::state_t is initialized then it will override the constructor options.
@@ -198,6 +196,7 @@ void cosel_demo_widget::handle_coseldialog() {
     // Exec the dialog
 
     QDialog dialog;
+    dialog.setWindowTitle(tr("Select Color using Cosel options"));
     dialog.setLayout(main_layout);
     dialog.setMinimumWidth(640);
 

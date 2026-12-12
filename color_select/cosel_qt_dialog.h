@@ -383,6 +383,9 @@ inline const color_dialog::options_t& color_dialog::cosel_options() const {
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 inline void color_dialog::initialize() {
+
+    setWindowTitle(tr("Select Color"));
+
     selection_id = selection_->assign_id();
 
     connect(selection_.get(), &selected_color::changed, this, [this](unsigned id) {
