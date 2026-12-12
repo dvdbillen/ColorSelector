@@ -5,17 +5,22 @@ Cosel is a set of color selection classes for Qt that can be used independently,
 Cosel is color-science aware, allowing for greater functionality than purely RGB-based selectors.
 
 #### Screen Shots
+
 ##### Default look with dark style
-<img width="802" height="582" alt="Screenshot 2026-11-23 084529" src="https://github.com/user-attachments/assets/2c52a93c-0792-4348-a0fd-060e862e206d" />
+<img width="830" height="662" alt="default_screenshot" src="https://github.com/user-attachments/assets/75057213-653a-4c08-b75f-430aa583d8e1" />
 
-##### Add full corner rounding and alpha selector shown using light theme
-<img width="913" height="693" alt="Screenshot 2026-11-23 085225" src="https://github.com/user-attachments/assets/8652afba-a0c6-4335-837f-2bc0cb8fa957" />
+##### Follows style sheet with other options
+<img width="802" height="582" alt="themed" src="https://github.com/user-attachments/assets/74cf290e-7d45-4eca-a8b1-fb3c5cff84de" />
 
-##### No corner rounding and advanced edit tab
-<img width="802" height="567" alt="Screenshot 2026-11-23 085535" src="https://github.com/user-attachments/assets/ddd33c08-04cb-4240-97ca-6d47c6ed95fa" />
 
-#### Just HSV sliders
-<img width="802" height="518" alt="Screenshot 2026-11-25 053142" src="https://github.com/user-attachments/assets/1ecaf4ac-c310-446f-9c9a-4d557578abde" />
+##### Minimal HSV selector
+<img width="802" height="397" alt="minimal" src="https://github.com/user-attachments/assets/f1d37133-3682-4080-aba9-f1ff40511140" />
+
+
+#### Advanced
+<img width="956" height="602" alt="advanced" src="https://github.com/user-attachments/assets/35b48cb2-2cae-4fd3-b3ca-c9c5ce8ddde2" />
+
+
 
 ### Features
 
