@@ -144,6 +144,15 @@ void cosel_demo_widget::handle_coseldialog() {
     // Enable the screen picker.
     select_options.use_screen_picker = true;
 
+    // Enable the 2D grid widget
+    select_options.show_2d_grid = false;
+
+    // Enable the 2D ring widget
+    select_options.show_2d_ring = true;
+
+    // Enable the advanced edit info
+    select_options.show_2d_edit_tab = false;
+
     // Enable the 2D color selectors. This is the HSV ring selector and the color grid selector
     // inside a tab control.
     select_options.two_d_widget = true;
@@ -158,10 +167,9 @@ void cosel_demo_widget::handle_coseldialog() {
     // the resolution is not a multiple of 4.
     select_options.two_d_bordered = cosel::konst::default_2d_bordered();
 
-    // Enable the advanced edit info
-    select_options.show_2d_edit_tab = true;
-
     // Make a dialog and use our widget as the contents.
+
+    select_options = cosel::select_widget::options_t::minimal_hsv_sliders(slider_style);
 
     // Note that construction specifies the initial selector types and twod type. If the specified
     // cosel::select_widget::state_t is initialized then it will override the constructor options.
@@ -254,6 +262,7 @@ cosel_demo_widget::cosel_demo_widget(QWidget* parent)
 
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent) {
+    setWindowTitle(tr("Cosel Demo"));
     setCentralWidget(new cosel_demo_widget());
     setMinimumSize(500, 150);
     move(50, 50);

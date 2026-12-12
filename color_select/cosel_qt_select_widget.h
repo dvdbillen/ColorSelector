@@ -79,8 +79,14 @@ public:
         /// Show a screen color picker.
         bool use_screen_picker = true;
 
-        /// Show the 2D color widgets.
+        /// Enable or disable all 2D widgets
         bool two_d_widget = true;
+
+        /// Enable or disable 2D ring widget
+        bool show_2d_ring = true;
+
+        /// Enable or disable 2D 2D HSV selector
+        bool show_2d_grid = true;
 
         /// @brief Resolution of the 2D HSV selector in pixel w/h (square).
         /// Clamped 1:32. Set to 1 for non-segmented selector.
@@ -125,6 +131,30 @@ public:
         void enable_hsl2(bool onoff) {
             slider_enables[size_t(selector_type_t::hsl2)] = onoff;
         }
+
+        /// @brief Return options with minimalist HSV sliders and ring
+        static options_t minimal_hsv(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
+
+        /// @brief Return options with minimalist HSV ring only selector
+        static options_t minimal_hsv_ring(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
+
+        /// @brief Return options with minimalist HSV sliders
+        static options_t minimal_hsv_sliders(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
+
+        /// @brief Return options with minimalist RGB sliders
+        static options_t minimal_rgb_sliders(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
+
+        /// @brief Return options with everything enabled
+        static options_t maximum_options(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
+
+        /// @brief Return options with nothing enabled
+        static options_t minimum_options(const gradient_slider::style_options_t& slider_options =
+            gradient_slider::style_options_t());
     };
 
     /// @brief Struct that is used to retain the state of the select widget.
@@ -454,17 +484,40 @@ inline QTabWidget* select_widget::make_2d(twod_type_t type) {
         return nullptr;
     }
 
-    // Create HSV 2d widget
-    auto* widget_2d = new twod_selector(selection_, options_.slider_style.rounding,
-                                        options_.two_d_resolution, options_.two_d_bordered);
+    if(!options_.show_2d_grid && !options_.show_2d_ring && !options_.show_2d_edit_tab) {
+        return nullptr;
+    }
 
-    // Create HSV ring widget
-    auto* ring_widget = new ring_selector(selection_, this);
+    auto* stack = new QTabWidget(this);
+    stack->setFocusPolicy(Qt::NoFocus);
+    stack->setFixedSize(konst::default_2d_size());
+    stack->setTabPosition(QTabWidget::South);
+    stack->setTabBarAutoHide(true);
 
-    // Create info widget (if selected)
-    info_widget* info_w = nullptr;
+    int grid_index = 0;
+    int ring_index = 0;
+
+    if(options_.show_2d_grid) {
+        // Create HSV 2d widget
+        auto* widget_2d = new twod_selector(selection_, options_.slider_style.rounding,
+            options_.two_d_resolution, options_.two_d_bordered);
+
+        const auto info = get_twod_info(twod_type_t::grid);
+        grid_index = stack->count();
+        stack->addTab(widget_2d, info.name);
+    }
+
+    if(options_.show_2d_ring) {
+        // Create HSV ring widget
+        auto* ring_widget = new ring_selector(selection_, this);
+
+        const auto info = get_twod_info(twod_type_t::ring);
+        ring_index = stack->count();
+        stack->addTab(ring_widget, info.name);
+    }
 
     if(options_.show_2d_edit_tab) {
+        // Create info widget
         info_options_t info_options = {};
         info_options[index(info_data_type_t::rgb255)] = true;
         info_options[index(info_data_type_t::rgb100)] = false;
@@ -475,38 +528,25 @@ inline QTabWidget* select_widget::make_2d(twod_type_t type) {
         info_options[index(info_data_type_t::luv)] = true;
         info_options[index(info_data_type_t::oklab)] = false;
 
-        info_w = new info_widget(selection_, info_options, this);
-    }
-
-    // Add to stack
-    auto* stack = new QTabWidget(this);
-    stack->setFocusPolicy(Qt::NoFocus);
-
-    auto info = get_twod_info(twod_type_t::grid);
-    stack->addTab(widget_2d, info.name);
-
-    info = get_twod_info(twod_type_t::ring);
-    stack->addTab(ring_widget, info.name);
-
-    if(info_w != nullptr) {
-        info = get_twod_info(twod_type_t::info);
+        auto* info_w = new info_widget(selection_, info_options, this);
+        
+        const auto info = get_twod_info(twod_type_t::info);
         stack->addTab(info_w, info.name);
     }
-
-    stack->setFixedSize(konst::default_2d_size());
-    stack->setTabPosition(QTabWidget::South);
 
     auto start_index = state_.twod_tab;
 
     if(start_index < 0) {
         if(type == twod_type_t::grid) {
-            start_index = 0;
+            start_index = grid_index;
         } else {
-            start_index = 1;
+            start_index = ring_index;
         }
     }
 
-    stack->setCurrentIndex(start_index);
+    if(start_index < stack->count()) {
+        stack->setCurrentIndex(start_index);
+    }
 
     connect(stack, &QTabWidget::currentChanged, this, [this]([[maybe_unused]] int index) {
         // Record and broadcast the state change
@@ -615,6 +655,98 @@ inline QString select_widget::state_t::to_string() const {
     QString twod_tab_str = QString(QStringLiteral("%1")).arg(twod_tab, 0, 'd');
 
     return slider_tab_str + newline + twod_tab_str + newline + custom_colors;
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+// Preset implementations
+
+inline select_widget::options_t select_widget::options_t::minimal_hsv(
+    const gradient_slider::style_options_t& slider_options) {
+    
+    select_widget::options_t options = minimum_options(slider_options);
+
+    options.enable_hsv(true);
+    options.two_d_widget = true;
+    options.show_2d_ring = true;
+
+    return options;
+}
+
+inline select_widget::options_t select_widget::options_t::minimal_hsv_ring(
+    const gradient_slider::style_options_t& slider_options) {
+
+    select_widget::options_t options = minimum_options(slider_options);
+
+    options.two_d_widget = true;
+    options.show_2d_ring = true;
+
+    return options;
+}
+
+inline select_widget::options_t select_widget::options_t::minimal_hsv_sliders(
+    const gradient_slider::style_options_t& slider_options) {
+
+    select_widget::options_t options = minimum_options(slider_options);
+
+    options.enable_hsv(true);
+
+    return options;
+}
+
+inline select_widget::options_t select_widget::options_t::minimal_rgb_sliders(
+    const gradient_slider::style_options_t& slider_options) {
+
+    select_widget::options_t options = minimum_options(slider_options);
+
+    options.enable_rgb(true);
+
+    return options;
+}
+
+inline select_widget::options_t select_widget::options_t::maximum_options(
+    const gradient_slider::style_options_t& slider_options) {
+
+    select_widget::options_t options;
+    options.slider_style = slider_options;
+
+    options.enable_rgb(true);
+    options.enable_hsv(true);
+    options.enable_hsl(true);
+    options.enable_hsl2(true);
+    options.enable_hsv2(true);
+
+    options.two_d_widget = true;
+
+    options.use_alpha = true;
+    options.use_screen_picker = true;
+
+    options.show_2d_edit_tab = true;
+
+    return options;
+}
+
+inline select_widget::options_t select_widget::options_t::minimum_options(
+    const gradient_slider::style_options_t& slider_options) {
+
+    select_widget::options_t options;
+    options.slider_style = slider_options;
+
+    options.enable_rgb(false);
+    options.enable_hsv(false);
+    options.enable_hsl(false);
+    options.enable_hsl2(false);
+    options.enable_hsv2(false);
+
+    options.two_d_widget = false;
+    options.show_2d_edit_tab = false;
+    options.show_2d_grid = false;
+    options.show_2d_ring = false;
+
+    options.use_alpha = false;
+    options.use_screen_picker = false;
+
+    return options;
 }
 
 
