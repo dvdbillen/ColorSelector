@@ -71,7 +71,7 @@ public:
     // This sets a function to determine how much to move the slider in a single increment,
     // normally in response to a left/right key press. The function accepts a current value and a
     // flag. The flag is true if the function should decrement. If this function has been set then
-    // the render function is not used.
+    // the increment function is not used.
     void set_incrementer(slider_inc_t i) {
         incrementer_func = std::move(i);
     }
