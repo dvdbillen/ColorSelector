@@ -120,6 +120,11 @@ Most of the color selection widgets inside the dialog can be used in an applicat
 
 ---
 
+## AI use in development
+None of the Cosel codebase is "vibe coded". Some AI assist (from Grok) was used in late stage development. Any code samples produced by AI were understood, refactored (or rewritten) to fit the codebase, and discretely tested. In particular Grok helped with some of the triangle geometry rendering, the CIE2000 Delta E calculation (which is currently unused), and OKLAB.
+
+---
+
 ## HSL+ and HSV+
 The cosel selector supports two non-standard color models: HSL+ and HSV+. They are not enabled by default.
 
