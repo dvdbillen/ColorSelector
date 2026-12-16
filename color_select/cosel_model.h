@@ -743,7 +743,7 @@ public:
     luv()=default;
     constexpr explicit luv(double a_, double b_, double c_) :
         color_base<luv>(a_, b_, c_) {}
-    constexpr explicit luv(double L, const point<double> uv) :
+    explicit luv(double L, const point<double> uv) :
         color_base<luv>(L, uv.x(), uv.y()) {}
     constexpr explicit luv(triplet data) :
         color_base<luv>(data) {}
